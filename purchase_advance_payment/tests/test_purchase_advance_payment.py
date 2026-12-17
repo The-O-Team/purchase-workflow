@@ -116,8 +116,10 @@ class TestPurchaseAdvancePayment(BaseCommon):
             cls.currency_euro.active = True
             cls.active_euro = True
         cls.currency_usd = cls.env["res.currency"].search([("name", "=", "USD")])
+        # 20.0 applies the latest rate dated strictly before the document date
         cls.currency_rate = cls.env["res.currency.rate"].create(
             {
+                "name": fields.Date.subtract(fields.Date.today(), days=1),
                 "inverse_company_rate": 1.20,
                 "currency_id": cls.currency_euro.id,
             }
